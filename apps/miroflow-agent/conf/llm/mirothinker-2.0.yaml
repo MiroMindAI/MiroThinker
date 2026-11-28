@@ -1,0 +1,16 @@
+# conf/llm/mirothinker-2.0.yaml - MiroThinker-2.0-preview served with SGLang or vLLM
+# Sampling settings of the MiroThinker-2.0 technical report (thinking enabled).
+defaults:
+  - default
+  - _self_
+
+provider: "qwen"
+model_name: "MiroThinker-2.0-preview"
+base_url: "https://your-api.com/v1"
+max_context_length: 262144
+max_tokens: 32768  # 65536 was used on the coding benchmarks
+temperature: 1.0
+top_p: 0.95
+top_k: 20
+presence_penalty: 1.5
+repetition_penalty: 1.0

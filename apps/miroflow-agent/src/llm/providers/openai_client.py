@@ -146,6 +146,13 @@ class OpenAIClient(BaseClient):
             if self.repetition_penalty != 1.0:
                 params["extra_body"]["repetition_penalty"] = self.repetition_penalty
 
+            # Send top_k and presence_penalty only when they are set (e.g. MiroThinker-2.0),
+            # so that endpoints without these parameters keep working
+            if self.top_k is not None and self.top_k > 0:
+                params["extra_body"]["top_k"] = self.top_k
+            if self.presence_penalty:
+                params["presence_penalty"] = self.presence_penalty
+
             if "deepseek-v3-1" in self.model_name:
                 params["extra_body"]["thinking"] = {"type": "enabled"}
 

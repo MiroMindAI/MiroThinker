@@ -97,6 +97,7 @@ class BaseClient(ABC):
         self.base_url: Optional[str] = self.cfg.llm.get("base_url")
         self.use_tool_calls: Optional[bool] = self.cfg.llm.get("use_tool_calls")
         self.repetition_penalty: float = self.cfg.llm.get("repetition_penalty", 1.0)
+        self.presence_penalty: float = self.cfg.llm.get("presence_penalty", 0.0)
 
         self.token_usage = self._reset_token_usage()
         self.client = self._create_client()

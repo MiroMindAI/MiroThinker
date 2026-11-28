@@ -447,6 +447,7 @@ def get_env_info(cfg: DictConfig) -> dict:
         "llm_top_k": cfg.llm.top_k,
         "llm_max_tokens": cfg.llm.max_tokens,
         "llm_repetition_penalty": cfg.llm.repetition_penalty,
+        "llm_presence_penalty": cfg.llm.get("presence_penalty", 0.0),
         "llm_async_client": cfg.llm.async_client,
         "keep_tool_result": cfg.agent.keep_tool_result,
         # Agent Configuration

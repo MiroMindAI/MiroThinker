@@ -8,6 +8,7 @@ BASE_URL=${BASE_URL:-"https://your-api.com/v1"}
 NUM_RUNS=${NUM_RUNS:-3}
 BENCHMARK_NAME="browsecomp"
 LLM_PROVIDER=${LLM_PROVIDER:-"qwen"}
+LLM_CONFIG=${LLM_CONFIG:-"qwen-3"}
 AGENT_SET=${AGENT_SET:-"single_agent_keep5"}
 MAX_CONTEXT_LENGTH=${MAX_CONTEXT_LENGTH:-262144}
 MAX_CONCURRENT=${MAX_CONCURRENT:-10}
@@ -39,7 +40,7 @@ for i in $(seq 1 $NUM_RUNS); do
         uv run python benchmarks/common_benchmark.py \
             benchmark=$BENCHMARK_NAME \
             benchmark.data.metadata_file="standardized_data.jsonl" \
-            llm=qwen-3 \
+            llm=$LLM_CONFIG \
             llm.provider=$LLM_PROVIDER \
             llm.model_name=$LLM_MODEL \
             llm.base_url=$BASE_URL \
