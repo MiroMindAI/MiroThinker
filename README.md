@@ -245,6 +245,37 @@ We have released the **MiroThinker v0.1** series, including both SFT and DPO var
 
 ### 📊 **Comprehensive Benchmark Suite**
 
+#### MiroThinker-2.0-preview Evaluation
+
+MiroThinker-2.0-preview is evaluated on 16 benchmarks in four groups. The evaluation protocol is in [eval/mirothinker-2.0](eval/mirothinker-2.0/README.md); the deep-research benchmarks can also be run with the MiroFlow framework below.
+
+<details open>
+  <summary>📋 Click to expand the MiroThinker-2.0-preview benchmark list</summary>
+
+- **Coding**
+  - **Terminal-Bench 2.1**: Hard, realistic tasks in command-line interfaces. ([paper](https://arxiv.org/abs/2601.11868))
+  - **SWE-bench Pro**: Long-horizon software engineering tasks. ([paper](https://arxiv.org/abs/2509.16941))
+  - **SWE-bench Verified**: A human-validated subset of SWE-bench. ([paper](https://arxiv.org/abs/2310.06770), [blog](https://openai.com/index/introducing-swe-bench-verified/))
+- **Knowledge work**
+  - **GDPval**: Real-world, economically valuable tasks, rated by Elo. ([paper](https://arxiv.org/abs/2510.04374))
+  - **JobBench**: Professional work tasks graded by rubrics. ([paper](https://arxiv.org/abs/2605.26329))
+  - **Workspace-Bench Lite**: Agent tasks over a workspace of files, graded by rubrics. ([paper](https://arxiv.org/abs/2605.03596))
+- **Deep research**
+  - **BrowseComp**: Web browsing and comprehension tasks. ([paper](https://arxiv.org/abs/2504.12516))
+  - **BrowseComp-ZH**: A Chinese version of BrowseComp. ([paper](https://arxiv.org/abs/2504.19314))
+  - **xBench-DeepSearch** (2510): A benchmark for deep research agents. ([paper](https://arxiv.org/abs/2506.13651))
+  - **HLE** (text-only): Humanity's Last Exam. ([paper](https://arxiv.org/abs/2501.14249))
+- **General**
+  - **AIME 2026** and **HMMT February 2026**: Competition mathematics, with the problem sets of MathArena. ([paper](https://arxiv.org/abs/2605.00674))
+  - **GPQA Diamond**: Graduate-level, Google-proof science questions. ([paper](https://arxiv.org/abs/2311.12022))
+  - **IFBench**: Verifiable instruction following. ([paper](https://arxiv.org/abs/2507.02833))
+  - **AA-LCR**: Artificial Analysis Long Context Reasoning. ([dataset](https://huggingface.co/datasets/ArtificialAnalysis/AA-LCR))
+  - **MMLU-Pro**: Multi-task language understanding. ([paper](https://arxiv.org/abs/2406.01574))
+
+</details>
+
+#### Benchmarks Supported by the MiroFlow Framework
+
 <details open>
   <summary>📋 Click to expand benchmark list</summary>
 
