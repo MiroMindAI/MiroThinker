@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mirothinker2-eval"
+version = "0.1.0"
+description = "Evaluation runners and graders for MiroThinker-2.0 preview across Coding, Work, Deep Research, and General benchmarks"
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+general = [
+    "setuptools>=68,<81",
+    "huggingface_hub>=0.24.0",
+    "math-verify[antlr4_13_2]==0.9.0",
+    "sympy==1.13.1",
+    "nltk==3.9.1",
+    "emoji==2.14.1",
+    "syllapy==0.7.2",
+    "pyarrow>=14.0.0",
+]
+work = [
+    "pyarrow>=14.0.0",
+]
+coding = [
+    "pyarrow>=14.0.0",
+    "swebench>=5.0.0",
+    "mitmproxy>=11.0.0",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+mirothinker-eval = "run:main"
+
+[tool.setuptools]
+py-modules = ["run"]
+packages = [
+    "common",
+    "general",
+    "general.benchmarks",
+    "general.benchmarks.ifbench",
+    "general.benchmarks.ifbench.ifbench_lib",
+    "deep_research",
+    "work",
+    "work.gdpval_elo",
+    "work.graders",
+    "coding",
+    "coding.egress_proxy",
+    "coding.runtime_hooks",
+    "coding.graders",
+]

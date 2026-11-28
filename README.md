@@ -738,7 +738,24 @@ The agent will search the web, execute code if needed, and provide an answer wit
 
 > For researchers who want to reproduce our benchmark results or evaluate on standard benchmarks.
 
-### Download Benchmark Data
+### MiroThinker-2.0 preview
+
+Evaluation runners and graders for all 16 benchmarks are in [`eval/mirothinker-2.0/`](eval/mirothinker-2.0/README.md):
+
+```bash
+cd eval/mirothinker-2.0
+uv pip install -e ".[general]"
+
+python run.py \
+  --benchmark aime2026 \
+  --model miromind-ai/MiroThinker-2.0-preview \
+  --api-base http://localhost:8000/v1 \
+  --output-dir runs/aime2026
+```
+
+For agentic benchmarks (Coding, Work, and Deep Research), set `RAVEN_ROOT` to a checkout of [Raven](https://github.com/EverMind-AI/Raven/tree/feat/mirothinker2_harness) and pass `--data /path/to/dataset`; see [`eval/mirothinker-2.0/README.md`](eval/mirothinker-2.0/README.md) for details. The `apps/miroflow-agent` commands below apply to **MiroThinker v1.0–1.7**.
+
+### MiroThinker v1.0–1.7: Download Benchmark Data
 
 ```bash
 cd MiroThinker  # Back to project root

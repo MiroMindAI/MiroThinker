@@ -1,0 +1,90 @@
+# Open-source office sandbox image for MiroThinker-2.0 Knowledge-Work evaluation (GDPval, JobBench, Workspace-Bench Lite).
+#
+# Provides the unattended Linux office environment paired with Raven's `agents/raven-work` harness
+# (`https://github.com/EverMind-AI/Raven/tree/feat/mirothinker2_harness`):
+# - LibreOffice, Pandoc, Tesseract OCR, Poppler, Ghostscript, ImageMagick, FFmpeg, Noto CJK & Liberation fonts
+# - Python 3.12 + document/spreadsheet/presentation/PDF/data libraries (`python-docx`, `python-pptx`, `openpyxl`,
+#   `xlsxwriter`, `pandas`, `scipy`, `matplotlib`, `PyMuPDF`, `pdfplumber`, `reportlab`, `weasyprint`, `Pillow`)
+# - Pre-installed Raven checkout (`feat/mirothinker2_harness`) at `/opt/raven` with `mcp==1.30.0`
+# - Non-root `appuser` (UID 1000) with `/workspace` working directory
+#
+# Build:
+#   docker build -f work/Dockerfile.raven-work -t mirothinker2-raven-work:latest work/
+
+FROM python:3.12-bookworm
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    PIP_NO_CACHE_DIR=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential \
+        ca-certificates \
+        curl \
+        ffmpeg \
+        fonts-dejavu \
+        fonts-liberation \
+        fonts-noto-cjk \
+        fonts-noto-color-emoji \
+        ghostscript \
+        git \
+        imagemagick \
+        jq \
+        libcairo2 \
+        libpango-1.0-0 \
+        libpangocairo-1.0-0 \
+        libreoffice \
+        pandoc \
+        poppler-utils \
+        ripgrep \
+        sqlite3 \
+        tesseract-ocr \
+        unzip \
+        zip \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install office/data Python packages in the default container Python environment used by `exec`
+RUN pip install --upgrade pip && pip install \
+        Pillow \
+        PyMuPDF \
+        beautifulsoup4 \
+        lxml \
+        markdown \
+        matplotlib \
+        numpy \
+        openpyxl \
+        pandas \
+        pdfplumber \
+        pyarrow \
+        pypdf \
+        python-docx \
+        python-pptx \
+        pyyaml \
+        reportlab \
+        requests \
+        scipy \
+        seaborn \
+        tabulate \
+        weasyprint \
+        xlrd \
+        xlsxwriter
+
+# Install uv and Raven (`feat/mirothinker2_harness`) in an isolated `/opt/raven-venv`
+RUN curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin sh
+ARG RAVEN_REPO=https://github.com/EverMind-AI/Raven.git
+ARG RAVEN_BRANCH=feat/mirothinker2_harness
+RUN git clone --depth 1 --branch "${RAVEN_BRANCH}" "${RAVEN_REPO}" /opt/raven \
+    && uv venv /opt/raven-venv --python /usr/local/bin/python3.12 \
+    && cd /opt/raven \
+    && uv pip install --python /opt/raven-venv/bin/python -e . "mcp==1.30.0"
+
+RUN useradd --create-home --home-dir /home/appuser --uid 1000 --shell /bin/bash appuser \
+    && mkdir -p /workspace /control \
+    && chown -R appuser:appuser /workspace /control \
+    && git config --system --add safe.directory '*'
+
+USER appuser
+ENV HOME=/home/appuser
+WORKDIR /workspace
+CMD ["/bin/bash"]
