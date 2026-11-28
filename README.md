@@ -6,7 +6,7 @@
 
 <div align="center">
 
-[![MODEL](https://img.shields.io/badge/Model-FFD21E?style=for-the-badge&logo=huggingface&logoColor=white)](https://huggingface.co/collections/miromind-ai/mirothinker-17)
+[![MODEL](https://img.shields.io/badge/Model-FFD21E?style=for-the-badge&logo=huggingface&logoColor=white)](TODO_HF_COLLECTION_URL)
 [![Blog](https://img.shields.io/badge/Blog-4285F4?style=for-the-badge&logo=google-chrome&logoColor=white)](https://miromind.ai/#blog)
 [![DATA](https://img.shields.io/badge/Data-0040A1?style=for-the-badge&logo=huggingface&logoColor=ffffff&labelColor)](https://huggingface.co/datasets/miromind-ai/MiroVerse-v0.1)
 
@@ -22,7 +22,7 @@
 
 </div>
 
-**MiroThinker**: A deep research agent optimized for research and prediction. It achieves a 88.2  on the challenging BrowseComp benchmark. See [Quick Start](#-quick-start).
+**MiroThinker**: Open agentic models for coding, knowledge work, and deep research. MiroThinker-2.0-preview, with 3B active parameters, reaches 66.3 on Terminal-Bench 2.1, 51.1 on JobBench, and 72.8 on BrowseComp. See [Quick Start](#-quick-start).
 
 
 ## 📋 Table of Contents
@@ -39,6 +39,7 @@
 - 🙏 [Acknowledgments](#-acknowledgments)
 
 ## 📰 News & Updates
+- **[TODO_RELEASE_DATE]** 🎉🎉🎉 Introducing [MiroThinker-2.0-preview](TODO_HF_MODEL_URL), a compact general-purpose agentic model for coding, knowledge work, and deep research, with 35B total and 3B active parameters. Over its base model Qwen3.6-35B-A3B, it improves from 45.5 to 66.3 on Terminal-Bench 2.1, from 23.6 to 51.1 on JobBench, and from 46.3 to 72.8 on BrowseComp. See the [Technical Report](TODO_REPORT_URL) for details.
 - **[2026-03-11]** 🎉🎉🎉 Introducing [MiroThinker-1.7](https://huggingface.co/collections/miromind-ai/mirothinker-17), including [MiroThinker-1.7-mini](https://huggingface.co/miromind-ai/MiroThinker-1.7-mini) and [MiroThinker-1.7](https://huggingface.co/miromind-ai/MiroThinker-1.7). MiroThinker-1.7-mini achieves 72.3 on BrowseComp-ZH, setting a new SOTA among open-source models while using only 30B parameters. Our proprietary agent MiroThinker-H1 achieves leading performance on BrowseComp and BrowseComp-ZH among open-source and commercial models.
 - **\[2026-01-23\]** 🎉 We have brought two important updates to [MiroThinker online](http://dr.miromind.ai): (a) Core Research Report Generation: Deep Research online reports now support generation, preview, and sharing. (b) Extended Document Upload Types: Now supports the upload of various file formats, such as `.pdf`, `.doc`, `.ppt`,  `.xls`,  `.jpg`. Welcome to try it out! MiroThinker will continue to be maintained and iteratively upgraded, with the goal of becoming the best Research Agent you'll ever use! 
 - **\[2026-01-05\]** 🎉🎉 We release [MiroThinker-v1.5](https://huggingface.co/collections/miromind-ai/mirothinker-v15), a series of open-source deep research agents optimized for financial prediction. [MiroThinker-v1.5-30B](https://huggingface.co/miromind-ai/MiroThinker-v1.5-30B) surpasses Kimi-K2-Thinking on BrowseComp-ZH at much lower cost, using only 1/30 of the parameters. [MiroThinker-v1.5-235B](https://huggingface.co/miromind-ai/MiroThinker-v1.5-235B) scores 39.2% on HLE-Text, 69.8% on BrowseComp, 71.5% on BrowseComp-ZH, and 80.8% on GAIA-Val-165, setting a new state-of-the-art among search agents.
@@ -58,7 +59,36 @@
 
 ## 📝 Introduction
 
+### MiroThinker-2.0-preview
+
+<!-- TODO(2.0): fill in the HF links, the report link and the release date (search this file for TODO_). -->
+
+MiroThinker-2.0-preview is a compact, general-purpose agentic model. A single model covers three families of long-horizon tasks: **coding**, **knowledge work**, and **deep research**. It is a mixture-of-experts model with 35B total parameters and 3B activated per token, post-trained from [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B).
+
+**Key Features**
+
+- 🧩 One model for coding, knowledge work, and deep research, at 35B total and 3B active parameters.
+- 🚀 Supports a 256K context window and long-horizon tool use: up to 300 tool calls per research question and 500 turns per work task in our evaluation.
+- 🎯 Trained on data with controlled difficulty. A graph-based synthesis framework specifies the difficulty of each task before it is built and verifies it afterwards, and **Recursive Data Evolution** steers every round of synthesis towards the capability frontier and the failure behaviours of the newest checkpoint.
+- 🔀 A simple three-stage training pipeline: one specialist per domain by supervised fine-tuning, **Trajectory Guided Merge Search** to merge them into a single model, and a short recovery fine-tuning.
+
+<div align="center">
+
+|       Model Name        |         Parameters         |   Base Model    | Max Context |            HF Link            |
+|:-----------------------:|:--------------------------:|:---------------:|:-----------:|:-----------------------------:|
+| MiroThinker-2.0-preview | 35B total, 3B active (MoE) | Qwen3.6-35B-A3B |    256K     | [🤗 link](TODO_HF_MODEL_URL) |
+
+</div>
+
+Over its base model, MiroThinker-2.0-preview improves from 45.5 to 66.3 on Terminal-Bench 2.1, from 23.6 to 51.1 on JobBench, and from 46.3 to 72.8 on BrowseComp, an average gain of 18.0 points across nine agentic benchmarks, while its general abilities are preserved.
+
+![image](/assets/2.0_main_results.png)
+
 ### MiroThinker-1.7
+
+<details>
+  <summary>📦 Click to expand MiroThinker-1.7 details</summary>
+
 Our new MiroThinker family represents a significant leap in building reliable agents for long-chain tasks. Engineered with enhanced post-training pipeline, our  MiroThinker-1.7 family achieve SOTA performance in deep research tasks among open-source models.
 
 
@@ -82,8 +112,7 @@ MiroThinker-1.7 demonstrates strong general-research performance across a broad 
 
 ![image](/assets/1.7_main_results.png)
 
-
-
+</details>
 
 ### MiroThinker-v1.5
 
@@ -238,7 +267,18 @@ We have released the **MiroThinker v0.1** series, including both SFT and DPO var
 
 ## 📈 Performance on Benchmarks
 
+### MiroThinker-2.0-preview
+
+> All agentic scores were produced with the Raven harness, and the general benchmarks use the prompts and graders of OpenCompass. The full protocol (versions, runs, budgets, graders, and leakage guards) is in [eval/mirothinker-2.0](eval/mirothinker-2.0/README.md).
+
+<div>
+  <img src="assets/20_table.png" width="100%" alt="MiroThinker-2.0-preview" />
+</div>
+
 ### MiroThinker-1.7
+
+<details>
+  <summary>📦 Click to expand MiroThinker-1.7 details</summary>
 
 > To prevent potential information leakage (e.g., retrieving benchmark answers from HuggingFace), we blocked access to certain websites during evaluation.
 
@@ -405,6 +445,8 @@ cp .env.example .env
 
 #### Minimal Configuration for MiroThinker-1.7.
 
+> **MiroThinker-2.0-preview**: its deep-research setting `mirothinker_2.0_max300` uses only `search_and_scrape_webpage` and `jina_scrape_llm_summary`, so `E2B_API_KEY` is not needed.
+
 | Server | Description | Tools Provided | Required Environment Variables |
 |:-------|:------------|:---------------|:-------------------------------|
 | **`tool-python`** | Execution environment and file management (E2B sandbox) | `create_sandbox`, `run_command`, `run_python_code`, `upload_file_from_local_to_sandbox`, `download_file_from_sandbox_to_local`, `download_file_from_internet_to_sandbox` | `E2B_API_KEY` |
@@ -470,10 +512,13 @@ See the [MiroFlow Tools README](libs/miroflow-tools/README.md) for complete docu
 
 The `apps/miroflow-agent/conf/agent/` directory contains several pre-configured agent settings. Each configuration uses different tools and requires corresponding environment variables in your `.env` file.
 
-> **💡 Recommended**: For MiroThinker-1.7, use `mirothinker_1.7_keep5_max200` (with context management, recommended for most tasks) or `mirothinker_v1.7_keep5_max300` (only used for BrowseComp and BrowseComp-ZH). 
+> **💡 Recommended**: For MiroThinker-2.0-preview, use `mirothinker_2.0_max300` together with the `mirothinker-2.0` LLM config, which sets the recommended sampling parameters.
+>
+> For MiroThinker-1.7, use `mirothinker_1.7_keep5_max200` (with context management, recommended for most tasks) or `mirothinker_v1.7_keep5_max300` (only used for BrowseComp and BrowseComp-ZH). 
 
 | Configuration                          | Description | Max Turns | Context Retention | Required Environment Variables                                                                                                                               | Recommended For |
 |:---------------------------------------|:------------|:----------|:------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------|:----------------|
+| **`mirothinker_2.0_max300`** ⭐  | Single-agent, web search and page fetch only | 300 | Keep 5 most recent | `SERPER_API_KEY`, `SERPER_BASE_URL`, `JINA_API_KEY`, `JINA_BASE_URL`, `SUMMARY_LLM_BASE_URL`, `SUMMARY_LLM_MODEL_NAME`, `SUMMARY_LLM_API_KEY` | **2.0-preview (deep research)** |
 | **`mirothinker_1.7_keep5_max200`** ⭐  | Single-agent with context management | 200 | Keep 5 most recent | `SERPER_API_KEY`, `SERPER_BASE_URL`, `JINA_API_KEY`, `JINA_BASE_URL`, `E2B_API_KEY`, `SUMMARY_LLM_BASE_URL`, `SUMMARY_LLM_MODEL_NAME`, `SUMMARY_LLM_API_KEY` | **1.7 (recommended for most tasks)** |
 | **`mirothinker_1.7_keep5_max300`** ⭐  | Single-agent with context management | 300 | Keep 5 most recent | Same as above                                                                                                                              | **1.7 (for BrowseComp & BrowseComp-ZH)** |
 
@@ -616,7 +661,7 @@ NUM_GPUS=4
 PORT=61002
 
 # Downloading agent from HF 
-AGENT_PATH=miromind-ai/MiroThinker-1.7-mini
+AGENT_PATH=TODO_HF_MODEL_ID  # MiroThinker-2.0-preview (for 1.7: miromind-ai/MiroThinker-1.7-mini)
 
 
 python3 -m sglang.launch_server \
@@ -630,6 +675,8 @@ python3 -m sglang.launch_server \
 
 > **📍 Server URL**: This will start a server at `http://0.0.0.0:$PORT`. Use this as your server base URL (e.g., `http://0.0.0.0:61002/v1`).
 
+> **⚙️ Sampling for MiroThinker-2.0-preview**: use temperature `1.0`, top-p `0.95`, top-k `20`, and presence penalty `1.5`, and keep thinking enabled. The `mirothinker-2.0` LLM config ([conf/llm/mirothinker-2.0.yaml](apps/miroflow-agent/conf/llm/mirothinker-2.0.yaml)) sets these values.
+
 #### Option 2: Quantized Light-Weight Options
 
 We also provide comprehensive guidance for serving MiroThinker agents using CPU-optimized and GPU-accelerated quantization techniques, along with detailed analysis and guidelines for deployment with llama.cpp, Ollama, SGLang, and other inference frameworks.
@@ -638,12 +685,17 @@ We also provide comprehensive guidance for serving MiroThinker agents using CPU-
 
 ### Run Your First Task
 
+<!-- TODO(2.0): verify that MiroThinker-2.0-preview works with MiroFlow's tool-call format before publishing the MiroFlow commands for 2.0. -->
+
 After setting up the environment and starting your server, run `main.py` to test with a default question: *"What is the title of today's arxiv paper in computer science?"*
 
 ```bash
 cd apps/miroflow-agent
 
-# Using MiroThinker agents (requires your own server)
+# Using MiroThinker-2.0-preview (requires your own server)
+uv run python main.py llm=mirothinker-2.0 agent=mirothinker_2.0_max300 llm.base_url=http://localhost:61002/v1
+
+# Using MiroThinker-1.7 agents (requires your own server)
 uv run python main.py llm=qwen-3 agent=mirothinker_1.7_keep5_max200 llm.base_url=http://localhost:61002/v1
 
 # Or using Claude (requires ANTHROPIC_API_KEY in .env)
@@ -679,7 +731,9 @@ rm data_20251115_password_protected.zip
 
 ### Run Benchmark Evaluation
 
-> **Note:** For MiroThinker-1.7, use `mirothinker_1.7_keep5_max200` (with context management), `mirothinker_1.7_keep5_max300` (with context management).
+> **Note:** The reported MiroThinker-2.0-preview scores were produced with the Raven harness. See [eval/mirothinker-2.0](eval/mirothinker-2.0/README.md) for the full protocol and for running the deep-research benchmarks here with `LLM_CONFIG=mirothinker-2.0 AGENT_SET=mirothinker_2.0_max300`.
+>
+> For MiroThinker-1.7, use `mirothinker_1.7_keep5_max200` (with context management), `mirothinker_1.7_keep5_max300` (with context management).
 
 **Available Parameters:**
 
@@ -690,6 +744,7 @@ You can customize the evaluation by setting the following environment variables 
 | `LLM_MODEL` | `"MiroThinker-Agents"` | Agent name identifier |
 | `BASE_URL` | `"https://your-api.com/v1"` | Base URL of your server |
 | `NUM_RUNS` | Varies by benchmark | Number of evaluation runs (3 for most benchmarks, 8 for GAIA/XBench/FutureX/SEAL-0, 32 for AIME2025) |
+| `LLM_CONFIG` | `"qwen-3"` | LLM config under `conf/llm/` (use `mirothinker-2.0` for MiroThinker-2.0-preview) |
 | `LLM_PROVIDER` | `"qwen"` | LLM provider (e.g., `qwen`, `openai`, `anthropic`) |
 | `AGENT_SET` | `"mirothinker_1.7_keep5_max200"` | Agent configuration (e.g., `mirothinker_1.7_keep5_max200`, `mirothinker_1.7_keep5_max300`.) |
 | `MAX_CONTEXT_LENGTH` | `262144` | Maximum context length (256K) |
@@ -957,6 +1012,13 @@ If you find this project useful in your research, please consider citing:
 
 **MiroThinker** (Model & Method)
 ```
+@article{TODO_BIB_KEY,
+  title={MiroThinker 2.0: Towards a Compact General-Purpose Agentic Model via Recursive Data Evolution},
+  author={{EverMind AI}},
+  journal={arXiv preprint arXiv:TODO},
+  year={2026}
+}
+
 @article{miromind2026mirothinker,
   title={MiroThinker-1.7 & H1: Towards Heavy-Duty Research Agents via Verification},
   author={MiroMind Team and Bai, S. and Bing, L. and Lei, L. and Li, R. and Li, X. and Lin, X. and Min, E. and Su, L. and Wang, B. and Wang, L. and Wang, L. and Wang, S. and Wang, X. and Zhang, Y. and Zhang, Z. and others},
