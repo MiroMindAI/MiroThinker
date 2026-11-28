@@ -1,5 +1,6 @@
-# conf/llm/mirothinker-2.0.yaml - MiroThinker-2.0-preview served with SGLang or vLLM
-# Sampling settings of the MiroThinker-2.0 technical report (thinking enabled).
+# conf/llm/mirothinker-2.0.yaml - MiroThinker-2.0 preview (experimental, not yet validated)
+# temperature, top_p and top_k are those of all evaluations in the technical report; presence_penalty
+# and max_tokens are those of its deep-research evaluation.
 defaults:
   - default
   - _self_
