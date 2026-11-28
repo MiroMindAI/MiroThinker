@@ -6,7 +6,7 @@
 
 <div align="center">
 
-[![MODEL](https://img.shields.io/badge/Model-FFD21E?style=for-the-badge&logo=huggingface&logoColor=white)](TODO_HF_COLLECTION_URL)
+[![MODEL](https://img.shields.io/badge/Model-FFD21E?style=for-the-badge&logo=huggingface&logoColor=white)](https://huggingface.co/miromind-ai/MiroThinker-2.0-preview)
 [![Blog](https://img.shields.io/badge/Blog-4285F4?style=for-the-badge&logo=google-chrome&logoColor=white)](https://miromind.ai/#blog)
 [![DATA](https://img.shields.io/badge/Data-0040A1?style=for-the-badge&logo=huggingface&logoColor=ffffff&labelColor)](https://huggingface.co/datasets/miromind-ai/MiroVerse-v0.1)
 
@@ -39,7 +39,7 @@
 - 🙏 [Acknowledgments](#-acknowledgments)
 
 ## 📰 News & Updates
-- **[TODO_RELEASE_DATE]** 🎉🎉🎉 Introducing [MiroThinker-2.0-preview](TODO_HF_MODEL_URL), a compact general-purpose agentic model for coding, knowledge work, and deep research, with 35B total and 3B active parameters. Over its base model Qwen3.6-35B-A3B, it improves from 45.5 to 66.3 on Terminal-Bench 2.1, from 23.6 to 51.1 on JobBench, and from 46.3 to 72.8 on BrowseComp. See the [Technical Report](TODO_REPORT_URL) for details.
+- **[TODO_RELEASE_DATE]** 🎉🎉🎉 Introducing [MiroThinker-2.0-preview](https://huggingface.co/miromind-ai/MiroThinker-2.0-preview), a compact general-purpose agentic model for coding, knowledge work, and deep research, with 35B total and 3B active parameters. Over its base model Qwen3.6-35B-A3B, it improves from 45.5 to 66.3 on Terminal-Bench 2.1, from 23.6 to 51.1 on JobBench, and from 46.3 to 72.8 on BrowseComp. See the [Technical Report](TODO_REPORT_URL) for details.
 - **[2026-03-11]** 🎉🎉🎉 Introducing [MiroThinker-1.7](https://huggingface.co/collections/miromind-ai/mirothinker-17), including [MiroThinker-1.7-mini](https://huggingface.co/miromind-ai/MiroThinker-1.7-mini) and [MiroThinker-1.7](https://huggingface.co/miromind-ai/MiroThinker-1.7). MiroThinker-1.7-mini achieves 72.3 on BrowseComp-ZH, setting a new SOTA among open-source models while using only 30B parameters. Our proprietary agent MiroThinker-H1 achieves leading performance on BrowseComp and BrowseComp-ZH among open-source and commercial models.
 - **\[2026-01-23\]** 🎉 We have brought two important updates to [MiroThinker online](http://dr.miromind.ai): (a) Core Research Report Generation: Deep Research online reports now support generation, preview, and sharing. (b) Extended Document Upload Types: Now supports the upload of various file formats, such as `.pdf`, `.doc`, `.ppt`,  `.xls`,  `.jpg`. Welcome to try it out! MiroThinker will continue to be maintained and iteratively upgraded, with the goal of becoming the best Research Agent you'll ever use! 
 - **\[2026-01-05\]** 🎉🎉 We release [MiroThinker-v1.5](https://huggingface.co/collections/miromind-ai/mirothinker-v15), a series of open-source deep research agents optimized for financial prediction. [MiroThinker-v1.5-30B](https://huggingface.co/miromind-ai/MiroThinker-v1.5-30B) surpasses Kimi-K2-Thinking on BrowseComp-ZH at much lower cost, using only 1/30 of the parameters. [MiroThinker-v1.5-235B](https://huggingface.co/miromind-ai/MiroThinker-v1.5-235B) scores 39.2% on HLE-Text, 69.8% on BrowseComp, 71.5% on BrowseComp-ZH, and 80.8% on GAIA-Val-165, setting a new state-of-the-art among search agents.
@@ -61,7 +61,7 @@
 
 ### MiroThinker-2.0-preview
 
-<!-- TODO(2.0): fill in the HF links, the report link and the release date (search this file for TODO_). -->
+<!-- TODO(2.0): fill in the report link, the release date and the BibTeX entry (search this file for TODO). -->
 
 MiroThinker-2.0-preview is a compact, general-purpose agentic model. A single model covers three families of long-horizon tasks: **coding**, **knowledge work**, and **deep research**. It is a mixture-of-experts model with 35B total parameters and 3B activated per token, post-trained from [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B).
 
@@ -76,7 +76,7 @@ MiroThinker-2.0-preview is a compact, general-purpose agentic model. A single mo
 
 |       Model Name        |         Parameters         |   Base Model    | Max Context |            HF Link            |
 |:-----------------------:|:--------------------------:|:---------------:|:-----------:|:-----------------------------:|
-| MiroThinker-2.0-preview | 35B total, 3B active (MoE) | Qwen3.6-35B-A3B |    256K     | [🤗 link](TODO_HF_MODEL_URL) |
+| MiroThinker-2.0-preview | 35B total, 3B active (MoE) | Qwen3.6-35B-A3B |    256K     | [🤗 link](https://huggingface.co/miromind-ai/MiroThinker-2.0-preview) |
 
 </div>
 
@@ -692,7 +692,7 @@ NUM_GPUS=4
 PORT=61002
 
 # Downloading agent from HF 
-AGENT_PATH=TODO_HF_MODEL_ID  # MiroThinker-2.0-preview (for 1.7: miromind-ai/MiroThinker-1.7-mini)
+AGENT_PATH=miromind-ai/MiroThinker-2.0-preview  # for 1.7: miromind-ai/MiroThinker-1.7-mini
 
 
 python3 -m sglang.launch_server \
