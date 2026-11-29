@@ -39,7 +39,7 @@
 - 🙏 [Acknowledgments](#-acknowledgments)
 
 ## 📰 News & Updates
-- **[TODO_RELEASE_DATE]** 🎉🎉🎉 Introducing [MiroThinker-2.0 preview](https://huggingface.co/miromind-ai/MiroThinker-2.0-preview), a compact general-purpose agentic model with a mixture-of-experts (MoE) architecture of 35B total parameters and 3B activated per token, post-trained from Qwen3.6-35B-A3B for coding, knowledge work, and deep research. Over its base model, it improves from 45.5 to 66.3 on Terminal-Bench 2.1, from 23.6 to 51.1 on JobBench, and from 46.3 to 72.8 on BrowseComp. See the [Technical Report](TODO_REPORT_URL) for details.
+- **[2026-11-29]** 🎉🎉🎉 Introducing [MiroThinker-2.0 preview](https://huggingface.co/miromind-ai/MiroThinker-2.0-preview), a compact general-purpose agentic model with a mixture-of-experts (MoE) architecture of 35B total parameters and 3B activated per token, post-trained from Qwen3.6-35B-A3B for coding, knowledge work, and deep research. Over its base model, it improves from 45.5 to 66.3 on Terminal-Bench 2.1, from 23.6 to 51.1 on JobBench, and from 46.3 to 72.8 on BrowseComp.
 - **[2026-03-11]** 🎉🎉🎉 Introducing [MiroThinker-1.7](https://huggingface.co/collections/miromind-ai/mirothinker-17), including [MiroThinker-1.7-mini](https://huggingface.co/miromind-ai/MiroThinker-1.7-mini) and [MiroThinker-1.7](https://huggingface.co/miromind-ai/MiroThinker-1.7). MiroThinker-1.7-mini achieves 72.3 on BrowseComp-ZH, setting a new SOTA among open-source models while using only 30B parameters. Our proprietary agent MiroThinker-H1 achieves leading performance on BrowseComp and BrowseComp-ZH among open-source and commercial models.
 - **\[2026-01-23\]** 🎉 We have brought two important updates to [MiroThinker online](http://dr.miromind.ai): (a) Core Research Report Generation: Deep Research online reports now support generation, preview, and sharing. (b) Extended Document Upload Types: Now supports the upload of various file formats, such as `.pdf`, `.doc`, `.ppt`,  `.xls`,  `.jpg`. Welcome to try it out! MiroThinker will continue to be maintained and iteratively upgraded, with the goal of becoming the best Research Agent you'll ever use! 
 - **\[2026-01-05\]** 🎉🎉 We release [MiroThinker-v1.5](https://huggingface.co/collections/miromind-ai/mirothinker-v15), a series of open-source deep research agents optimized for financial prediction. [MiroThinker-v1.5-30B](https://huggingface.co/miromind-ai/MiroThinker-v1.5-30B) surpasses Kimi-K2-Thinking on BrowseComp-ZH at much lower cost, using only 1/30 of the parameters. [MiroThinker-v1.5-235B](https://huggingface.co/miromind-ai/MiroThinker-v1.5-235B) scores 39.2% on HLE-Text, 69.8% on BrowseComp, 71.5% on BrowseComp-ZH, and 80.8% on GAIA-Val-165, setting a new state-of-the-art among search agents.
@@ -61,7 +61,7 @@
 
 ### MiroThinker-2.0 preview
 
-<!-- TODO(2.0): fill in the report link, the release date and the BibTeX entry (search this file for TODO). -->
+<!-- TODO(2.0): once the technical report is public, link it in the 2.0 news entry and restore its BibTeX entry under References (search this file for TODO). -->
 
 MiroThinker-2.0 preview is a compact general-purpose agentic model with a mixture-of-experts (MoE) architecture of 35B total parameters and 3B activated per token, post-trained from [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) for three families of long-horizon tasks: coding, knowledge work, and deep research. Instead of scaling model size, it scales the *controllability* of its training data.
 
@@ -1044,15 +1044,17 @@ Join our community and help us build the future of AI agents!
 
 If you find this project useful in your research, please consider citing:
 
-**MiroThinker** (Model & Method)
-```
+<!-- TODO(2.0): move this entry to the top of the block below once the technical report is on arXiv.
 @article{TODO_BIB_KEY,
   title={MiroThinker 2.0: Towards a Compact General-Purpose Agentic Model via Recursive Data Evolution},
   author={{EverMind AI}},
   journal={arXiv preprint arXiv:TODO},
   year={2026}
 }
+-->
 
+**MiroThinker** (Model & Method)
+```
 @article{miromind2026mirothinker,
   title={MiroThinker-1.7 & H1: Towards Heavy-Duty Research Agents via Verification},
   author={MiroMind Team and Bai, S. and Bing, L. and Lei, L. and Li, R. and Li, X. and Lin, X. and Min, E. and Su, L. and Wang, B. and Wang, L. and Wang, L. and Wang, S. and Wang, X. and Zhang, Y. and Zhang, Z. and others},
