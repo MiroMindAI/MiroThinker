@@ -849,7 +849,7 @@ Set `CONTEXT_DEV_API_KEY` in your `.env` file and add `tool-context-search` to t
 
 **Tools**:
 
-- `context_search(query, num_results=5)`: Search query (1–500 characters), with up to 1–100 results. Returns JSON with `query` and `results`; each result contains `title`, `url` and `content`.
+- `context_search(query, num_results=5)`: Search query (1–500 characters), with up to 1–100 results. Each request asks for at least 10 results and returns at most `num_results` locally. Returns JSON with `query` and `results`; each result contains `title`, `url` and `content`.
 
 **Tool call arguments**:
 
