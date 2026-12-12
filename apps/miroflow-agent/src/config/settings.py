@@ -59,6 +59,9 @@ OPENAI_BASE_URL = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1")
 TENCENTCLOUD_SECRET_ID = os.environ.get("TENCENTCLOUD_SECRET_ID")
 TENCENTCLOUD_SECRET_KEY = os.environ.get("TENCENTCLOUD_SECRET_KEY")
 
+# API for Context Search
+CONTEXT_DEV_API_KEY = os.environ.get("CONTEXT_DEV_API_KEY")
+
 # API for Summary LLM
 SUMMARY_LLM_API_KEY = os.environ.get("SUMMARY_LLM_API_KEY")
 SUMMARY_LLM_BASE_URL = os.environ.get("SUMMARY_LLM_BASE_URL")
@@ -132,6 +135,28 @@ def create_mcp_server_parameters(cfg: DictConfig, agent_cfg: DictConfig):
                         "JINA_API_KEY": JINA_API_KEY,
                         "JINA_BASE_URL": JINA_BASE_URL,
                     },
+                ),
+            }
+        )
+
+    if (
+        agent_cfg.get("tools", None) is not None
+        and "tool-context-search" in agent_cfg["tools"]
+    ):
+        if not CONTEXT_DEV_API_KEY:
+            raise ValueError(
+                "CONTEXT_DEV_API_KEY not set, tool-context-search will be unavailable."
+            )
+        configs.append(
+            {
+                "name": "tool-context-search",
+                "params": StdioServerParameters(
+                    command=sys.executable,
+                    args=[
+                        "-m",
+                        "miroflow_tools.mcp_servers.context_search_mcp_server",
+                    ],
+                    env={"CONTEXT_DEV_API_KEY": CONTEXT_DEV_API_KEY},
                 ),
             }
         )
@@ -467,6 +492,7 @@ def get_env_info(cfg: DictConfig) -> dict:
         "has_e2b_api_key": bool(E2B_API_KEY),
         "has_tencent_secret_id": bool(TENCENTCLOUD_SECRET_ID),
         "has_tencent_secret_key": bool(TENCENTCLOUD_SECRET_KEY),
+        "has_context_dev_api_key": bool(CONTEXT_DEV_API_KEY),
         "has_summary_llm_api_key": bool(SUMMARY_LLM_API_KEY),
         # Base URLs
         "openai_base_url": OPENAI_BASE_URL,

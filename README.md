@@ -458,6 +458,7 @@ The following optional tools are available but were not used in MiroThinker v1.0
 | `tool-reasoning-os`  | Open-Source  | Reasoning engine (open-source alternative)  |
 | `tool-reading`       | Open-Source  | Document reading using MarkItDown           |
 | `tool-google-search` | Commercial   | Web search using Google + scraping          |
+| `tool-context-search` | Commercial | Web search with query-relevant excerpts |
 | `tool-sogou-search` | Commercial   | Web search using Sogou (Chinese)           |
 
 > **📖 Local Deployment**: For instructions on deploying open-source tools (`tool-vqa-os`, `tool-transcribe-os`, `tool-reasoning-os`) locally, see [Local Tool Deployment Guide](assets/LOCAL-TOOL-DEPLOYMENT.md).

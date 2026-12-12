@@ -43,6 +43,7 @@ The following tools are implemented but were not used in the MiroThinker v1.0/v1
 | Category                    | Server Name          | Tools                                             | Key Environment Variables                                           | Link                           |
 |-----------------------------|----------------------|---------------------------------------------------|---------------------------------------------------------------------|--------------------------------|
 | **Web Searching**           | `tool-google-search` | `google_search`, `scrape_website`                 | `SERPER_API_KEY`, `SERPER_BASE_URL`, `JINA_API_KEY`, `JINA_BASE_URL` | [Details](#tool-google-search) |
+| **Web Searching**           | `tool-context-search` | `context_search` | `CONTEXT_DEV_API_KEY` | [Details](#server-tool-context-search) |
 | **Web Searching (Sogou)**  | `tool-sogou-search` | `sogou_search`, `scrape_website`                 | `TENCENTCLOUD_SECRET_ID`, `TENCENTCLOUD_SECRET_KEY`, `JINA_API_KEY`, `JINA_BASE_URL` | [Details](#tool-sogou-search) |
 | **Vision Processing**       | `tool-vqa`           | `visual_question_answering`                       | `ANTHROPIC_API_KEY`, `ANTHROPIC_BASE_URL`                            | [Details](#tool-vqa)           |
 | **Vision Processing**       | `tool-vqa-os`        | `visual_question_answering`                       | `VISION_API_KEY`, `VISION_BASE_URL`, `VISION_MODEL_NAME`            | [Details](#tool-vqa-os)        |
@@ -839,6 +840,22 @@ if __name__ == "__main__":
 ```
 
 </details>
+
+### Server: tool-context-search
+
+Search the web with [Context.dev](https://docs.context.dev/api-reference/web-scraping/search), returning source URLs and query-relevant Highlights. When Highlights are unavailable for a result, its search description is returned instead. These excerpts are not full page content. Partial responses are reported as errors.
+
+Set `CONTEXT_DEV_API_KEY` in your `.env` file and add `tool-context-search` to the `tools` list of a [custom agent configuration](../../README.md#creating-custom-tool-configurations). Existing agent configurations are unchanged. Context requests consume your account credits.
+
+**Tools**:
+
+- `context_search(query, num_results=5)`: Search query (1–500 characters), with up to 1–100 results. Each request asks for at least 10 results and returns at most `num_results` locally. Returns JSON with `query` and `results`; each result contains `title`, `url` and `content`.
+
+**Tool call arguments**:
+
+```json
+{"query": "Python asyncio TaskGroup documentation", "num_results": 5}
+```
 
 ### Server: tool-sogou-search
 
