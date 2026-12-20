@@ -1,8 +1,8 @@
 # conf/llm/default.yaml - Default LLM configuration
 provider: "anthropic" # openai, anthropic, qwen
-model_name: "claude-3-7-sonnet-20250219"
+model_name: "claude-sonnet-5-5"
 async_client: false
-temperature: 0.3
+temperature: 1.0 # Claude 4.7+ rejects non-default temperature
 top_p: 1.0
 min_p: 0.0
 top_k: -1
