@@ -861,6 +861,11 @@ async def verify_answer_deepsearchqa(
         correctness_details = answer_correctness.get("Correctness Details", {})
         excessive_answers = answer_correctness.get("Excessive Answers", [])
 
+        if not isinstance(correctness_details, dict) or not all(
+            isinstance(value, bool) for value in correctness_details.values()
+        ):
+            return "NOT_ATTEMPTED", "deepsearchqa_judge", None
+
         # Calculate statistics
         num_expected = len(correctness_details)
         num_correct = sum(1 for v in correctness_details.values() if v)
